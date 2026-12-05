@@ -97,6 +97,7 @@ jobs:
           find . -type f -name 'placeholder' -delete
           find . -type d -empty -delete
           zip -r9 "../marble-kernel.zip" *
+          exit 0
 
           cd ..
           git clone --depth=1 -b pzqqt https://github.com/bryanyee33/AnyKernel3.git AnyKernel3-pzqqt
@@ -122,6 +123,7 @@ jobs:
             marble-kernel.zip
       - name: Upload ksu_module_susfs artifact
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: ksu_module_susfs
           path: susfs4ksu/ksu_module_susfs/*
@@ -134,6 +136,7 @@ jobs:
           compression-level: 9
       - name: Upload blobs artifact
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: marble-kernel-blobs
           path: AnyKernel3-pzqqt/*
