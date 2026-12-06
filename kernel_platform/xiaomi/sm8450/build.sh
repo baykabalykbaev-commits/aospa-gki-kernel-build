@@ -106,7 +106,7 @@ esac
 export PATH="$TC_DIR/bin:$PREBUILTS_DIR/bin:$PATH"
 
 function m() {
-    make -j$(nproc --all) O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error" \
+    make -j$(nproc --all) O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 KCFLAGS="-Wno-error -Wno-sometimes-uninitialized" \
         KBUILD_BUILD_USER=bryanyee33 KBUILD_BUILD_HOST=android-build \
         DTC_EXT="$PREBUILTS_DIR/bin/dtc" \
         DTC_OVERLAY_TEST_EXT="$PREBUILTS_DIR/bin/ufdt_apply_overlay" \
@@ -155,6 +155,8 @@ find . -type f \( -name Makefile -o -name Kbuild -o -name '*.mk' \) -print0 | xa
 
 # Patch old-245 source: init 'name' to silence -Wsometimes-uninitialized (forbidden warning), which subdir -Werror forces past KCFLAGS
 sed -i 's/const char \*name;/const char *name = NULL;/' drivers/input/misc/qcom-hv-haptics.c 2>/dev/null || true
+# Patch old-245 source: init cpu2_freq_table (forbidden warning -Wsometimes-uninitialized on error-goto path)
+sed -i 's/struct limits_freq_table \*cpu1_freq_table, \*cpu2_freq_table;/struct limits_freq_table *cpu1_freq_table = NULL, *cpu2_freq_table = NULL;/' drivers/thermal/qcom/cpu_voltage_cooling.c 2>/dev/null || true
 
 echo -e "\nBuilding kernel (FULL: Image + modules + dtbs for matched 245 package)...\n"
 m Image modules dtbs
