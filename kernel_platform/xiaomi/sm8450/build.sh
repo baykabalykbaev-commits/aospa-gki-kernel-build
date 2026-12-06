@@ -150,7 +150,7 @@ $NO_LTO && (
 $ONLY_CONFIG && exit
 
 # GLOBAL: strip -Werror from all kernel Makefiles (old 245 source trips many forbidden warnings on new clang/no-LTO)
-find . -type f \( -name Makefile -o -name Kbuild -o -name '*.mk' \) -print0 | xargs -0 sed -i -E 's/-Werror(=[A-Za-z0-9-]+)?//g' 2>/dev/null || true
+find . -type f \( -name Makefile -o -name Kbuild -o -name '*.mk' \) -print0 | xargs -0 sed -i -E 's/-Werror[A-Za-z0-9=_-]*//g' 2>/dev/null || true
 
 
 # Patch old-245 source: init 'name' to silence -Wsometimes-uninitialized (forbidden warning), which subdir -Werror forces past KCFLAGS
