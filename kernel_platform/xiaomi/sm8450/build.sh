@@ -150,7 +150,7 @@ $NO_LTO && (
 $ONLY_CONFIG && exit
 
 # Patch old-245 source: init 'name' to silence -Wsometimes-uninitialized (forbidden warning), which subdir -Werror forces past KCFLAGS
-sed -i 's/const char *name;/const char *name = NULL;/' drivers/input/misc/qcom-hv-haptics.c 2>/dev/null || true
+sed -i 's/const char \*name;/const char *name = NULL;/' drivers/input/misc/qcom-hv-haptics.c 2>/dev/null || true
 
 echo -e "\nBuilding kernel...\n"
 m Image modules dtbs
