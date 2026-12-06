@@ -97,7 +97,6 @@ jobs:
           find . -type f -name 'placeholder' -delete
           find . -type d -empty -delete
           zip -r9 "../marble-kernel.zip" *
-          exit 0
 
           cd ..
           git clone --depth=1 -b pzqqt https://github.com/bryanyee33/AnyKernel3.git AnyKernel3-pzqqt

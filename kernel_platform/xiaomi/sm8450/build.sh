@@ -149,11 +149,7 @@ $NO_LTO && (
 
 $ONLY_CONFIG && exit
 
-echo -e "\nBuilding kernel (Image ONLY - skip vendor modules to avoid OOM; AnyKernel3 uses only Image)...\n"
-m Image
-cp out/arch/arm64/boot/Image "$KERNEL_COPY_TO"
-echo "Copied Image to $KERNEL_COPY_TO (Image-only build). Exiting before module/dtb build."
-exit 0
+echo -e "\nBuilding kernel (FULL: Image + modules + dtbs for matched 245 package)...\n"
 m Image modules dtbs
 rm -rf out/modules out/*.ko
 m INSTALL_MOD_PATH=modules INSTALL_MOD_STRIP=1 modules_install
