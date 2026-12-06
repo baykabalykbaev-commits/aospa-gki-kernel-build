@@ -4,7 +4,7 @@ on:
 permissions:
   contents: write
 env:
-  CLANG_DIR: clang-r596125
+  CLANG_DIR: clang-r584948b
 jobs:
   build-ksu:
     runs-on: ubuntu-22.04
