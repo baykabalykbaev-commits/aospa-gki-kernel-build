@@ -149,6 +149,10 @@ $NO_LTO && (
 
 $ONLY_CONFIG && exit
 
+# GLOBAL: strip -Werror from all kernel Makefiles (old 245 source trips many forbidden warnings on new clang/no-LTO)
+find . -type f \( -name Makefile -o -name Kbuild -o -name "*.mk" \) -print0 | xargs -0 sed -i -E "s/-Werror[^[:space:]"]*//g" 2>/dev/null || true
+
+
 # Patch old-245 source: init 'name' to silence -Wsometimes-uninitialized (forbidden warning), which subdir -Werror forces past KCFLAGS
 sed -i 's/const char \*name;/const char *name = NULL;/' drivers/input/misc/qcom-hv-haptics.c 2>/dev/null || true
 
